@@ -30,7 +30,6 @@ struct ChainSettings
     Slope highCutSlope{ Slope::Slope_12 };
 
 
-
 };
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts);
@@ -49,6 +48,12 @@ enum ChainPositions
     HighCut
 
 };
+
+using Coefficients = Filter::CoefficientsPtr;
+void updateCoefficients(Coefficients& old, const Coefficients& replacements);
+
+Coefficients makePeakFilter(const ChainSettings& chainSettings, double sampleRate);
+
 //==============================================================================
 /**
 */
@@ -116,8 +121,7 @@ private:
 
     };*/
 
-    using Coefficients = Filter::CoefficientsPtr;
-    void updateCoefficients(Coefficients& old, const Coefficients& replacements);
+    void updatePeakFilter(const ChainSettings& chainSettings);
 
     Coefficients makePeakFilter(const ChainSettings& chainSettings, double sampleRate);
 
@@ -205,19 +209,10 @@ private:
 
     }
 
-
-        void updatePeakFilter(const ChainSettings& chainSettings);
-
-
-
-
         void updateLowCutFilters(const ChainSettings& chainSettings);
         void updateHighCutFilters(const ChainSettings& chainSettings);
 
         void updateFilters();
-
-       
-
 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SimpleEQAudioProcessor)
